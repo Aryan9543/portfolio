@@ -1,0 +1,42 @@
+.header { margin-bottom: 52px; }
+.buildHeader { margin-top: 80px; margin-bottom: 40px; }
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.skillCard { padding: 18px 20px; }
+.skillTop { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.skillIcon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--accent-glow); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 900; color: var(--accent);
+  flex-shrink: 0;
+}
+.skillName { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.skillCategory { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; margin-top: 2px; }
+.skillPct { margin-left: auto; font-size: 13px; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+.barBg { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.barFill {
+  height: 100%; background: var(--gradient-1);
+  border-radius: 2px; transition: width 1s cubic-bezier(.4,0,.2,1);
+}
+
+.buildGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.buildCard {
+  padding: 28px 26px; display: flex; flex-direction: column; gap: 12px;
+}
+.buildIcon { font-size: 32px; }
+.buildTitle { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; }
+.buildDesc { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+@media(max-width:640px) {
+  .skillsGrid { grid-template-columns: 1fr 1fr; }
+  .buildGrid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Cabinet+Grotesk:wght@300;400;500;700;800;900&display=swap');
+
+:root {
+  --bg-primary: #050810;
+  --bg-secondary: #0a0f1e;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border-hover: rgba(99,179,237,0.45);
+  --text-primary: #f0f4ff;
+  --text-secondary: #8892a4;
+  --text-muted: #4a5568;
+  --accent: #63b3ed;
+  --accent-2: #76e4f7;
+  --accent-glow: rgba(99,179,237,0.15);
+  --accent-glow-strong: rgba(99,179,237,0.25);
+  --gradient-1: linear-gradient(135deg,#63b3ed 0%,#76e4f7 100%);
+  --shadow-card: 0 8px 40px rgba(0,0,0,0.5);
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.1);
+  --nav-bg: rgba(5,8,16,0.8);
+}
+
+[data-theme="light"] {
+  --bg-primary: #eef2ff;
+  --bg-secondary: #e0e9ff;
+  --bg-card: rgba(255,255,255,0.65);
+  --bg-card-hover: rgba(255,255,255,0.9);
+  --border: rgba(0,0,0,0.07);
+  --border-hover: rgba(37,99,235,0.4);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --accent: #2563eb;
+  --accent-2: #0891b2;
+  --accent-glow: rgba(37,99,235,0.12);
+  --accent-glow-strong: rgba(37,99,235,0.2);
+  --gradient-1: linear-gradient(135deg,#2563eb 0%,#0891b2 100%);
+  --shadow-card: 0 8px 40px rgba(0,0,0,0.1);
+  --glass: rgba(255,255,255,0.55);
+  --glass-border: rgba(255,255,255,0.85);
+  --nav-bg: rgba(238,242,255,0.85);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body {
+  font-family: 'Cabinet Grotesk', system-ui, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg-primary)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+::selection{background:var(--accent-glow-strong);color:var(--accent)}
+
+@keyframes fadeUp   { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn   { from{opacity:0} to{opacity:1} }
+@keyframes float    { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-14px) rotate(1.5deg)} }
+@keyframes pulseGlow{ 0%,100%{opacity:.5;transform:scale(1)} 50%{opacity:1;transform:scale(1.08)} }
+@keyframes spin     { to{transform:rotate(360deg)} }
+@keyframes blink    { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes slideRight{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes gradMove {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.animate-fadeUp{animation:fadeUp .7s ease forwards}
+.animate-fadeIn{animation:fadeIn .6s ease forwards}
+.delay-1{animation-delay:.1s;opacity:0}
+.delay-2{animation-delay:.2s;opacity:0}
+.delay-3{animation-delay:.3s;opacity:0}
+.delay-4{animation-delay:.4s;opacity:0}
+.delay-5{animation-delay:.5s;opacity:0}
+.delay-6{animation-delay:.6s;opacity:0}
+.delay-7{animation-delay:.7s;opacity:0}
+.delay-8{animation-delay:.8s;opacity:0}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  transition: all .3s ease;
+}
+.glass-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: 0 0 40px var(--accent-glow), var(--shadow-card);
+  transform: translateY(-4px);
+}
+
+.gradient-text {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section { padding: 100px 0; position: relative; z-index: 1; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+.section-label {
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:4px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:block;
+}
+.section-title {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(30px,5vw,46px);
+  font-weight:800;line-height:1.1;margin-bottom:16px;
+}
+.section-subtitle{font-size:17px;color:var(--text-secondary);max-width:520px;line-height:1.7}
+
+@media(max-width:768px){
+  .section{padding:70px 0}
+  .container{padding:0 20px}
+}
